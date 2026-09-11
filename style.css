@@ -1,0 +1,1855 @@
+/* ==========================================================================
+   SIPR — Luxury Coffee "Coming Soon" Landing Page
+   Kolkata, India — Minimal Split-Composition Edition
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. CSS VARIABLES
+   ========================================================================== */
+:root {
+  /* Colors */
+  --color-bg: #010101;
+  --color-coffee: #241814;
+  --color-brown: #3A241A;
+  --color-cream: #F7F2EB;
+  --color-gold: #C9A063;
+  --color-red: #E31B23;
+  --color-muted: rgba(247, 242, 235, 0.6);
+
+  /* Derived tones */
+  --color-gold-glow: rgba(201, 160, 99, 0.30);
+  --color-red-glow: rgba(227, 27, 35, 0.16);
+  --color-coffee-glow: rgba(58, 36, 26, 0.55);
+  --color-glass: rgba(36, 24, 20, 0.28);
+  --color-glass-border: rgba(201, 160, 99, 0.16);
+
+  /* Typography */
+  --font-heading: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing */
+  --space-xs: clamp(0.5rem, 0.6vw, 0.75rem);
+  --space-sm: clamp(0.75rem, 1.1vw, 1.15rem);
+  --space-md: clamp(1.25rem, 2vw, 2rem);
+  --space-lg: clamp(2rem, 3.2vw, 3.2rem);
+
+  /* Motion */
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 0.3s;
+  --dur-med: 0.6s;
+
+  /* Layout */
+  --content-max: 840px;
+  --split-left: 45%;
+  --split-right: 55%;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+}
+
+
+/* ==========================================================================
+   2. RESET
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-height: 100%;
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+}
+
+body {
+  min-height: 100%;
+  height: 100%;
+  background-color: var(--color-bg);
+  color: var(--color-cream);
+  overflow-x: hidden;
+  overflow-y: auto;
+  cursor: default;
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+
+/* ==========================================================================
+   3. TYPOGRAPHY
+   ========================================================================== */
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  font-size: clamp(17px, 1vw + 0.15rem, 18.5px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+
+/* ==========================================================================
+   4. LAYOUT — split composition
+   ========================================================================== */
+.page {
+  position: relative;
+  z-index: 3;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: var(--split-left) var(--split-right);
+  grid-template-rows: 100%;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.page.is-visible {
+  opacity: 1;
+  transition: opacity 1s var(--ease-soft);
+}
+
+.content {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 4vh, 4rem) clamp(1.2rem, 3.5vw, 4rem);
+  padding-bottom: clamp(1.5rem, 3vh, 3rem);
+  background: var(--color-bg);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold-glow) transparent;
+  scroll-behavior: auto;
+}
+
+.content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.content::-webkit-scrollbar-thumb {
+  background: var(--color-gold-glow);
+  border-radius: 4px;
+}
+
+.content__inner {
+  width: 100%;
+  max-width: var(--content-max);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(0.5rem, 2vh, 1.5rem);
+  padding-top: clamp(0.5rem, 1vh, 1rem);
+  flex-shrink: 0;
+}
+
+
+/* ==========================================================================
+   5. VISUAL PANEL (single cinematic hero image)
+   ========================================================================== */
+.visual {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-coffee);
+}
+
+.visual__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  filter: brightness(0.92) saturate(1.08) contrast(1.02);
+  transform: scale(1.02);
+  animation: slowZoom 36s ease-in-out infinite alternate;
+}
+
+.visual__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 5, 5, 0.05) 0%, rgba(5, 5, 5, 0.4) 78%, rgba(5, 5, 5, 0.6) 100%),
+    linear-gradient(to right, transparent 50%, rgba(5, 5, 5, 0.4) 85%, var(--color-bg) 100%);
+}
+
+.visual__sheen {
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(115deg, transparent 40%, rgba(247, 242, 235, 0.06) 50%, transparent 60%);
+  animation: sheenSweep 14s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.visual__vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.visual__steam {
+  position: absolute;
+  bottom: 30%;
+  left: 44%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Floating Beans */
+.beans-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.floating-bean {
+  position: absolute;
+  width: clamp(20px, 4vw, 45px);
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.4));
+}
+
+.visual__steam span {
+  display: block;
+  width: 25px;
+  height: 100px;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(6px);
+  opacity: 0;
+  animation: delicateSteamRise 6s cubic-bezier(0.3, 0.1, 0.3, 1) infinite;
+  transform-origin: bottom center;
+}
+
+.visual__steam span:nth-child(1) {
+  animation-duration: 7s;
+  animation-delay: 0s;
+  width: 20px;
+  height: 120px;
+}
+
+.visual__steam span:nth-child(2) {
+  animation-duration: 8.5s;
+  animation-delay: 2.2s;
+  width: 30px;
+  height: 100px;
+}
+
+.visual__steam span:nth-child(3) {
+  animation-duration: 6.8s;
+  animation-delay: 4.5s;
+  width: 18px;
+  height: 110px;
+}
+
+@keyframes delicateSteamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scaleX(1) scaleY(0.8) translateX(0);
+    filter: blur(4px);
+  }
+
+  20% {
+    opacity: 0.10;
+    /* Max 10% opacity for delicate look */
+  }
+
+  50% {
+    transform: translateY(-50px) scaleX(2.5) scaleY(1.2) translateX(-12px);
+    opacity: 0.06;
+    filter: blur(10px);
+  }
+
+  100% {
+    transform: translateY(-110px) scaleX(5) scaleY(1.5) translateX(15px);
+    opacity: 0;
+    filter: blur(16px);
+  }
+}
+
+
+/* ==========================================================================
+   6. LUXURY COFFEE BRAND LOADER
+   ========================================================================== */
+.brand-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #010101;
+  overflow: hidden;
+  transition: opacity 1s var(--ease-premium), visibility 1s var(--ease-premium);
+}
+
+.brand-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Ambient Radial Glow behind logo position */
+.brand-loader__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(80vw, 600px);
+  height: min(80vw, 600px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 160, 99, 0.08) 0%, rgba(201, 160, 99, 0.02) 50%, transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(40px);
+}
+
+/* Subtle Dust Particles in Loader */
+.brand-loader__dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.brand-loader__dust span {
+  position: absolute;
+  width: 1.5px;
+  height: 1.5px;
+  background: var(--color-gold);
+  opacity: 0.15;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: loaderDustFloat 15s ease-in-out infinite;
+}
+
+@keyframes loaderDustFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+
+  30%,
+  70% {
+    opacity: 0.18;
+  }
+
+  50% {
+    transform: translateY(-80px) translateX(20px);
+  }
+}
+
+/* Steam Animation (Organic Smoke) */
+.brand-loader__steam-wrap {
+  position: absolute;
+  top: calc(50% - 25px);
+  left: calc(50% - 30px);
+  /* Positioned over the glass */
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 100px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.smoke-particle {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 24px;
+  height: 60px;
+  background: radial-gradient(ellipse at bottom, rgba(255, 255, 255, 0.7) 0%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  filter: blur(2px);
+  transform-origin: bottom center;
+}
+
+/* Center Logo Layout Container */
+.brand-loader__logo-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  width: 100%;
+  max-width: 420px;
+  gap: clamp(0.4rem, 1.5vh, 0.8rem);
+}
+
+/* Letters horizontal alignment */
+.brand-loader__letters {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.1rem, 0.6vw, 0.3rem);
+  width: 100%;
+}
+
+.brand-letter {
+  opacity: 0;
+  height: clamp(54px, 9.5vh, 84px);
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+.letter-cup {
+  height: clamp(65px, 9.5vh, 84px);
+  width: auto;
+  object-fit: contain;
+  opacity: 0;
+}
+
+/* P container holds both P letter and the drop positioned over it */
+.brand-p-container {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  height: clamp(54px, 9.5vh, 84px);
+  width: clamp(54px, 9.5vh, 84px);
+  opacity: 0;
+}
+
+.brand-p-container .letter-p {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 1;
+  /* Inherits opacity from brand-p-container during GSAP stagger reveal */
+}
+
+/* Red Splash drop positioned absolutely on top right loop of P letter */
+.brand-logo__drop {
+  position: absolute;
+  top: -12%;
+  /* Overlaps loop of P */
+  right: -18%;
+  /* Positioned on top right edge of P loop */
+  z-index: 3;
+  height: 60%;
+  /* Proportional size relative to P */
+  width: auto;
+  object-fit: contain;
+  opacity: 0;
+}
+
+/* Tagline Container */
+.brand-loader__tagline {
+  opacity: 0;
+  width: 80%;
+  max-width: 280px;
+  display: flex;
+  justify-content: center;
+}
+
+.brand-loader__tagline img {
+  width: 54%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+  margin-left: auto;
+  margin-right: 26px;
+  margin-top: -9px;
+}
+
+/* Loop Animation Classes via CSS variables */
+.brand-loader__logo-wrap.is-floating {
+  animation: logoFloatLoop 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes logoFloatLoop {
+  0% {
+    transform: translateY(-2px);
+  }
+
+  100% {
+    transform: translateY(2px);
+  }
+}
+
+
+/* ==========================================================================
+   7. HERO LOGO
+   ========================================================================== */
+.hero__eyebrow {
+  font-size: clamp(0.8rem, 1.6vh, 0.95rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 500;
+  margin-top: clamp(0.2rem, 0.8vh, 0.4rem);
+  margin-bottom: clamp(0.4rem, 1vh, 0.6rem);
+  position: relative;
+}
+
+.hero__eyebrow::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -0.25rem;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  transform: translateX(-50%);
+}
+
+.hero__logo-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(340px, min(50vh, 40vw), 750px);
+  max-width: 100%;
+  flex-shrink: 0;
+  margin-top: clamp(0.6rem, 3vh, 2.5rem);
+  margin-bottom: clamp(0.6rem, 3vh, 2.5rem);
+}
+
+/* Homepage Hero Letters container (flex aligned with tight gaps) */
+.hero__logo-letters {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.2rem, 0.8vw, 0.4rem);
+  /* Tighter spacing matching the loader logo */
+  width: 100%;
+  animation: heroFloat 8s ease-in-out infinite;
+}
+
+.hero__logo-letter {
+  height: clamp(65px, 12vh, 100px);
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.4));
+}
+
+.hero__logo-letter.letter-cup {
+  height: clamp(65px, 12vh, 100px);
+  width: auto;
+  object-fit: contain;
+}
+
+/* Homepage P container holds P letter and the top right splash drop over it */
+.hero__logo-p-container {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  height: clamp(65px, 12vh, 100px);
+  width: clamp(65px, 12vh, 100px);
+}
+
+.hero__logo-p-container .letter-p {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Splash drop absolutely positioned on top right loop of P letter on the hero section */
+.hero__logo-drop {
+  position: absolute;
+  top: -12%;
+  /* Overlaps loop of P */
+  right: -18%;
+  /* Positioned on top right edge of P loop */
+  z-index: 3;
+  height: 60%;
+  /* Proportional size relative to P */
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
+}
+
+.hero__logo-glow {
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 160, 99, 0.25), rgba(227, 27, 35, 0.04) 45%, transparent 72%);
+  filter: blur(24px);
+  z-index: 1;
+  animation: fadePulse 4.5s ease-in-out infinite;
+}
+
+
+/* ==========================================================================
+   8. HERO TEXT
+   ========================================================================== */
+.hero__title {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(3rem, 5vw, 6.8rem);
+  color: var(--color-cream);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  padding-bottom: clamp(0.6rem, 1.5vh, 1rem);
+  margin-top: clamp(0.1rem, 0.6vh, 0.3rem);
+  margin-bottom: clamp(1.2rem, 2.5vh, 2rem);
+}
+
+.hero__title::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 50px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  transform: translateX(-50%);
+}
+
+.hero__title-line {
+  display: block;
+}
+
+.hero__title-line--accent {
+  font-style: italic;
+  font-size: 1.08em;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, var(--color-gold) 0%, #ecd3a2 45%, var(--color-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: bold;
+}
+
+.hero__desc {
+  max-width: 320px;
+  width: min(100%, 320px);
+  color: var(--color-muted);
+  font-size: clamp(1.05rem, 2vh, 1.2rem);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  margin-bottom: clamp(0.6rem, 1.5vh, 1rem);
+}
+
+.hero__desc-launch {
+  font-family: var(--font-heading);
+  font-style: italic;
+  color: var(--color-gold);
+  font-size: clamp(1.20rem, 2vh, 1.45rem);
+  letter-spacing: 0.12em;
+  margin-bottom: clamp(1rem, 2.2vh, 1.6rem);
+  font-weight: bold;
+}
+
+.location {
+  font-size: clamp(0.6rem, 1vh, 0.7rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  flex-shrink: 0;
+}
+
+.location__pin {
+  font-size: 0.95em;
+  display: inline-block;
+  animation: pinPulse 2.6s ease-in-out infinite;
+}
+
+
+/* ==========================================================================
+   9. BUTTONS
+   ========================================================================== */
+.hero__actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.6rem, 1.5vh, 1.2rem);
+  margin-bottom: clamp(1.8rem, 3.2vh, 2.5rem);
+  flex-shrink: 0;
+  max-width: min(700px, 100%);
+  margin-inline: auto;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.8rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+
+  max-width: 100%;
+  white-space: nowrap;
+  isolation: isolate;
+  transition: transform 0.22s var(--ease-soft),
+    box-shadow var(--dur-fast) var(--ease-premium),
+    border-color var(--dur-fast) var(--ease-premium),
+    color var(--dur-fast) var(--ease-premium);
+}
+
+.btn__label {
+  position: relative;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.btn__shine {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.9s var(--ease-premium);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.btn:hover .btn__shine,
+.btn:focus-visible .btn__shine {
+  left: 130%;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, #ddb676, var(--color-gold) 45%, #a97b3e);
+  color: var(--color-bg);
+  border: 1px solid rgba(255, 224, 176, 0.5);
+  box-shadow: 0 4px 18px rgba(201, 160, 99, 0.22);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(201, 160, 99, 0.42), 0 0 0 1px rgba(201, 160, 99, 0.4);
+}
+
+.btn--primary:active {
+  transform: translateY(-1px) scale(0.98) !important;
+}
+
+.btn--ghost {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-cream);
+  border: 1px solid rgba(247, 242, 235, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(247, 242, 235, 0.1);
+}
+
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(201, 160, 99, 0.55);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), 0 0 18px rgba(201, 160, 99, 0.22);
+}
+
+.btn--ghost:active {
+  transform: translateY(-1px) scale(0.98) !important;
+}
+
+/* ==========================================================================
+   10. COUNTDOWN — Stylish Flip Clock
+   ========================================================================== */
+.pure-text-clock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 16px);
+  margin-bottom: clamp(1rem, 2vh, 1.5rem);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 20px 32px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.flip-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flip-text-wrap {
+  position: relative;
+  width: 90px;
+  height: 80px;
+  font-family: 'Inter', sans-serif;
+  font-size: 50px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 80px;
+  text-align: center;
+  perspective: 300px;
+  letter-spacing: -0.02em;
+}
+
+.val-top,
+.val-bottom,
+.flap-top,
+.flap-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(50% - 1px);
+  overflow: hidden;
+  background: var(--color-bg);
+  /* Solid dark background to fix the overlap glitch */
+  color: #fff;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.val-top,
+.flap-top {
+  top: 0;
+  transform-origin: bottom center;
+}
+
+.val-bottom,
+.flap-bottom {
+  bottom: 0;
+  transform-origin: top center;
+}
+
+.val-top span,
+.flap-top span,
+.val-bottom span,
+.flap-bottom span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 80px;
+  line-height: 80px;
+}
+
+.val-top span,
+.flap-top span {
+  top: 0;
+}
+
+.val-bottom span,
+.flap-bottom span {
+  bottom: 0;
+}
+
+.flap-top,
+.flap-bottom {
+  z-index: 5;
+}
+
+.flip-label {
+  margin-top: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.flip-sep {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  /* offset relative to the numbers */
+}
+
+.flip-sep span {
+  width: 6px;
+  height: 6px;
+  background-color: #888;
+}
+
+@media (max-width: 900px) {
+  .pure-text-clock {
+    padding: 16px 24px !important;
+    gap: 8px !important;
+  }
+
+  .flip-text-wrap {
+    width: 60px !important;
+    height: 60px !important;
+    font-size: 36px !important;
+    line-height: 60px !important;
+  }
+
+  .val-top span,
+  .flap-top span,
+  .val-bottom span,
+  .flap-bottom span {
+    height: 60px !important;
+    line-height: 60px !important;
+  }
+
+  .flip-label {
+    font-size: 10px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .pure-text-clock {
+    padding: 10px 12px !important;
+    gap: 4px !important;
+  }
+
+  .flip-text-wrap {
+    width: 44px !important;
+    height: 48px !important;
+    font-size: 28px !important;
+    line-height: 48px !important;
+  }
+
+  .val-top span,
+  .flap-top span,
+  .val-bottom span,
+  .flap-bottom span {
+    height: 48px !important;
+    line-height: 48px !important;
+  }
+
+  .flip-label {
+    font-size: 8px !important;
+    margin-top: 4px !important;
+    letter-spacing: 1px !important;
+  }
+
+  .flip-sep {
+    gap: 4px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .flip-sep span {
+    width: 5px !important;
+    height: 5px !important;
+  }
+}
+
+.btn-ig {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  /* background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); */
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  /* box-shadow: 0 4px 15px rgba(220, 39, 67, 0.3); */
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-ig:hover {
+  transform: translateY(-2px);
+  /* box-shadow: 0 8px 25px rgba(220, 39, 67, 0.4); */
+}
+
+#notifyBtn {
+  padding: 0.8rem 2rem !important;
+  font-size: 0.8rem !important;
+}
+
+.btn-ig__icon {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+
+.btn-ig__text {
+  color: #fff;
+}
+
+/* ==========================================================================
+   SHORT SCREENS COMPRESSION (1280x720 etc.) - Prevents scrolling
+   ========================================================================== */
+@media (max-height: 850px) and (min-width: 901px) {
+  .content {
+    padding: 0.5rem clamp(1rem, 2vw, 2rem) !important;
+  }
+
+  .content__inner {
+    gap: 0.25rem !important;
+    padding-top: 10px !important;
+    margin: auto 0;
+  }
+
+  .hero__logo-wrap {
+    width: clamp(200px, 28vh, 260px) !important;
+  }
+
+  .hero__title {
+    font-size: clamp(1.8rem, 3vw, 2.4rem) !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    font-weight: bold;
+  }
+
+  .hero__eyebrow {
+    margin-bottom: 0 !important;
+    font-size: 0.55rem !important;
+  }
+
+  .hero__desc,
+  .hero__desc-launch {
+    font-size: 0.75rem !important;
+    margin-bottom: 0.2rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .hero__actions {
+    margin-bottom: 0.5rem !important;
+    gap: 0.5rem !important;
+  }
+
+
+  .btn,
+  .btn-ig {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.7rem !important;
+    min-width: 0 !important;
+  }
+
+  .pure-text-clock {
+    margin-bottom: 0.5rem !important;
+    gap: 8px !important;
+    padding: 12px 20px !important;
+  }
+
+  .flip-text-wrap {
+    width: 60px !important;
+    height: 60px !important;
+    font-size: 36px !important;
+    line-height: 60px !important;
+  }
+
+  .val-top span,
+  .flap-top span,
+  .val-bottom span,
+  .flap-bottom span {
+    height: 60px !important;
+    line-height: 60px !important;
+  }
+
+  .flip-label {
+    font-size: 9px !important;
+    margin-top: 5px !important;
+  }
+
+  .flip-sep {
+    margin-bottom: 15px !important;
+  }
+
+  .site-footer p {
+    font-size: 0.7rem !important;
+    margin-top: 0 !important;
+  }
+}
+
+
+/* Toast (notify confirmation) */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-lg);
+  transform: translate(-50%, 20px);
+  z-index: 50;
+  padding: 0.8rem 1.5rem;
+  background: rgba(36, 24, 20, 0.92);
+  border: 1px solid var(--color-glass-border);
+  border-radius: 999px;
+  color: var(--color-cream);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-premium), transform 0.4s var(--ease-premium);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+
+/* ==========================================================================
+   11. FOOTER
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+  opacity: 0.6;
+  margin-top: clamp(0rem, 0vh, 2.5rem);
+  padding-top: clamp(0rem, 2vh, 1rem);
+}
+
+
+/* ==========================================================================
+   12. SUBTLE BACKGROUND EFFECTS (content panel only)
+   ========================================================================== */
+.content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* background:
+    radial-gradient(ellipse 65% 55% at 50% 8%, var(--color-coffee-glow), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 100% 100%, var(--color-gold-glow), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 0% 90%, rgba(227, 27, 35, 0.08), transparent 70%);*/
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.dust {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dust span {
+  position: absolute;
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  opacity: 0.35;
+  filter: blur(0.4px);
+  animation: dustFloat 12s ease-in-out infinite;
+}
+
+.dust span:nth-child(1) {
+  top: 18%;
+  left: 22%;
+  animation-duration: 13s;
+}
+
+.dust span:nth-child(2) {
+  top: 65%;
+  left: 78%;
+  animation-duration: 16s;
+  animation-delay: -4s;
+}
+
+.dust span:nth-child(3) {
+  top: 40%;
+  left: 60%;
+  animation-duration: 14s;
+  animation-delay: -8s;
+}
+
+.dust span:nth-child(4) {
+  top: 82%;
+  left: 30%;
+  animation-duration: 18s;
+  animation-delay: -2s;
+}
+
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 160, 99, 0.08), transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 4;
+  will-change: transform;
+  transition: opacity 0.4s ease;
+  opacity: 0;
+}
+
+.cursor-glow.is-active {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
+
+/* ==========================================================================
+   13. ANIMATIONS
+   ========================================================================== */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadePulse {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes slowZoom {
+  from {
+    transform: scale(1.06);
+  }
+
+  to {
+    transform: scale(1.16);
+  }
+}
+
+@keyframes sheenSweep {
+
+  0%,
+  100% {
+    transform: translateX(-8%);
+    opacity: 0;
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateX(8%);
+    opacity: 0;
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    transform: translateY(0) scaleY(0.85);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translateY(-70px) scaleY(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes pinPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes heroFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes dustFloat {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.2;
+  }
+
+  50% {
+    transform: translate(10px, -18px);
+    opacity: 0.5;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logoReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes countdownPop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Staggered entrance */
+[data-animate] {
+  opacity: 0;
+}
+
+.page.is-visible [data-animate] {
+  animation: fadeUp 0.9s var(--ease-premium) forwards;
+}
+
+.page.is-visible .hero__logo-wrap[data-animate] {
+  animation: logoReveal 1.1s var(--ease-premium) forwards;
+}
+
+.page.is-visible .hero__eyebrow[data-animate] {
+  animation-delay: 0.05s;
+}
+
+.page.is-visible .hero__logo-wrap[data-animate] {
+  animation-delay: 0.16s;
+}
+
+.page.is-visible .hero__title-line[data-animate]:nth-of-type(1) {
+  animation-delay: 0.5s;
+}
+
+.page.is-visible .hero__title-line--accent[data-animate] {
+  animation-delay: 0.62s;
+}
+
+.page.is-visible .hero__desc[data-animate] {
+  animation-delay: 0.74s;
+}
+
+.page.is-visible .hero__desc-launch[data-animate] {
+  animation-delay: 0.84s;
+  font-size: 1.3rem !important;
+}
+
+.page.is-visible .hero__actions[data-animate] {
+  animation-delay: 0.96s;
+}
+
+.page.is-visible .countdown[data-animate] {
+  animation-delay: 1.08s;
+}
+
+.page.is-visible .countdown__box {
+  animation: countdownPop 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(18px) scale(0.92);
+}
+
+.page.is-visible .countdown__box:nth-child(1) {
+  animation-delay: 1.18s;
+}
+
+.page.is-visible .countdown__box:nth-child(3) {
+  animation-delay: 1.28s;
+}
+
+.page.is-visible .countdown__box:nth-child(5) {
+  animation-delay: 1.38s;
+}
+
+.page.is-visible .countdown__box:nth-child(7) {
+  animation-delay: 1.48s;
+}
+
+.page.is-visible .location[data-animate] {
+  animation-delay: 1.62s;
+}
+
+.page.is-visible .site-footer[data-animate] {
+  animation-delay: 1.72s;
+}
+
+
+/* ==========================================================================
+   14. RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 900px) {
+  .brand-loader__logo-wrap {
+    max-width: 260px;
+    gap: 0.4rem;
+  }
+
+  .brand-loader__letters {
+    gap: 0.15rem;
+  }
+
+  .brand-letter,
+  .letter-cup,
+  .brand-p-container {
+    height: clamp(42px, 6vh, 60px) !important;
+  }
+
+  .brand-p-container {
+    width: clamp(42px, 6vh, 60px) !important;
+  }
+
+  .brand-loader__tagline img {
+    width: 65%;
+    margin-right: 12px;
+    margin-top: -5px;
+  }
+
+  .page {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    overflow: visible;
+  }
+
+  .visual {
+    height: 40vh;
+    min-height: 250px;
+    overflow: hidden;
+  }
+
+  .visual__img {
+    object-position: center center;
+  }
+
+  .visual__overlay {
+    background:
+      linear-gradient(180deg, rgba(5, 5, 5, 0.1) 0%, var(--color-bg) 96%);
+  }
+
+  .content {
+    min-height: 0;
+    height: auto;
+    padding: clamp(1rem, 2.5vh, 2.5rem) clamp(1rem, 4vw, 2rem);
+    justify-content: flex-start;
+    overflow: visible;
+  }
+
+  .content__inner {
+    gap: clamp(0.5rem, 1.8vh, 1.2rem);
+    justify-content: flex-start;
+  }
+
+  .hero__logo-wrap {
+    width: clamp(140px, 20vw, 220px);
+  }
+
+  #mainLogo {
+    order: -1;
+    margin-bottom: 0.5rem;
+  }
+
+  .pure-text-clock {
+    width: 100%;
+    justify-content: space-evenly;
+  }
+
+  .hero__title {
+    font-size: clamp(2.2rem, 7vw, 4rem);
+    line-height: 1.08;
+  }
+
+  .hero__desc {
+    font-size: clamp(0.92rem, 2vh, 1.05rem);
+    line-height: 1.6;
+    max-width: 400px;
+    margin-inline: auto;
+    margin-bottom: clamp(0.8rem, 2vh, 1.2rem);
+  }
+
+  .hero__desc-launch {
+    font-size: clamp(1.1rem, 2.2vh, 1.4rem);
+    margin-bottom: clamp(1.2rem, 2.5vh, 1.8rem);
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 320px;
+    gap: 0.5rem;
+    margin-inline: auto;
+    margin-bottom: clamp(1rem, 2vh, 1.5rem);
+  }
+
+  #notifyBtn,
+  .btn,
+  .btn-ig {
+    padding: 0.8rem 0rem !important;
+    font-size: 0.75rem !important;
+    min-width: 0 !important;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 320px;
+    min-width: 0;
+    margin-inline: auto;
+    padding: 0.72rem 1.2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-align: center;
+  }
+
+  .countdown {
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1rem 1.2rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+    margin-top: clamp(1.5rem, 3vh, 2.5rem);
+  }
+
+  .countdown__box {
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.6rem 0.4rem;
+    border-radius: 14px;
+  }
+
+  .countdown__sep {
+    display: none;
+  }
+
+  .site-footer {
+    position: relative;
+    bottom: auto;
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-loader__logo-wrap {
+    max-width: 220px;
+    gap: 0.3rem;
+  }
+
+  .brand-letter,
+  .letter-cup,
+  .brand-p-container {
+    height: clamp(32px, 5vh, 45px) !important;
+  }
+
+  .brand-p-container {
+    width: clamp(32px, 5vh, 45px) !important;
+  }
+
+  .brand-loader__tagline img {
+    margin-right: 8px;
+    margin-top: -3px;
+  }
+
+  .visual {
+    min-height: 220px;
+  }
+
+  .hero__logo-wrap {
+    width: clamp(180px, 20vh, 220px);
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+
+  .countdown {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+    max-width: 280px;
+  }
+
+  .countdown__box {
+    padding: 0.6rem 0.3rem;
+  }
+
+  .countdown__value {
+    font-size: clamp(1.6rem, 4vh, 2rem);
+  }
+}
+
+@media (max-height: 700px) and (min-width: 901px) {
+  .content__inner {
+    gap: clamp(0.4rem, 1.2vh, 0.8rem);
+  }
+
+  .hero__logo-wrap {
+    width: clamp(240px, 26vh, 340px);
+  }
+
+  .hero__title {
+    font-size: clamp(2.6rem, 6vh, 3.8rem);
+  }
+}
+
+/* Tablets in the 900–1180px range: rebalance the split so text has more room */
+@media (min-width: 901px) and (max-width: 1180px) {
+  :root {
+    --split-left: 40%;
+    --split-right: 60%;
+  }
+}
+
+/* Short landscape phones — the tightest real-world case. Prioritize logo,
+   tagline, buttons and countdown; trim the copy so everything still lands nicely. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .page {
+    grid-template-columns: 35% 65%;
+    grid-template-rows: 100%;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .visual {
+    height: 100%;
+  }
+
+  .content {
+    height: 100%;
+    justify-content: flex-start;
+    padding: clamp(0.5rem, 3vh, 1.5rem) clamp(1rem, 4vw, 2rem);
+    overflow-y: auto;
+  }
+
+  .content__inner {
+    gap: 0.6rem;
+  }
+
+  .hero__eyebrow,
+  .hero__desc {
+    display: none;
+  }
+
+  .hero__logo-wrap {
+    width: clamp(100px, 18vh, 180px);
+  }
+
+  .hero__title {
+    font-size: clamp(1.3rem, 5vh, 2rem);
+    padding-bottom: 0.4rem;
+  }
+
+  .hero__desc-launch {
+    font-size: clamp(0.85rem, 2.5vh, 1rem);
+    margin-bottom: 1rem;
+  }
+
+  .hero__actions {
+    flex-direction: row;
+    align-items: center;
+    max-width: 500px;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 290px;
+    padding: 0.8rem 1.2rem;
+    font-size: 0.75rem;
+    flex: 1;
+  }
+
+  .countdown {
+    display: flex;
+    flex-direction: row;
+    gap: 0.6rem;
+    padding: 0.6rem 1rem;
+    border-radius: 1rem;
+    margin-top: 1rem;
+  }
+
+  .countdown__box {
+    min-width: 60px;
+    padding: 0.4rem 0.3rem;
+    border-radius: 12px;
+  }
+
+  .countdown__value {
+    font-size: 1.1rem;
+  }
+
+  .countdown__label {
+    font-size: 0.50rem;
+  }
+
+  .location {
+    font-size: 0.65rem;
+  }
+
+  .site-footer {
+    margin-top: 0;
+    font-size: 0.55rem;
+  }
+}
+
+/* ==========================================================================
+   16. INSTAGRAM CUSTOM BUTTON
+   ========================================================================== */
+.btn-ig {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  text-decoration: none;
+  transition: transform 0.25s var(--ease-premium), filter 0.25s var(--ease-premium);
+
+  max-width: 100%;
+}
+
+.btn-ig:hover,
+.btn-ig:focus-visible {
+  transform: translateY(-3px) scale(1.02);
+  filter: drop-shadow(0 12px 24px rgba(214, 36, 159, 0.4));
+}
+
+.btn-ig:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.btn-ig__icon-wrap {
+  position: relative;
+  z-index: 2;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn-ig__icon {
+  width: 38px;
+  height: 38px;
+}
+
+.btn-ig__text-wrap {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(90deg, #ffa843 0%, #ff1c9b 100%);
+  height: 48px;
+  margin-left: -16px;
+  padding: 0 24px 0 30px;
+  border-radius: 0 12px 12px 0;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+}
+
+.btn-ig__text {
+  font-family: 'Inter', var(--font-body);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIPR — Sip Deep. Discover Silence. | Launching Soon in Kolkata</title>
+  <meta name="description"
+    content="SIPR is a premium specialty coffee house launching soon in Kolkata. An unforgettable coffee experience where exceptional taste, thoughtful design and meaningful moments come together." />
+  <meta name="theme-color" content="#050505" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="favicon.ico" sizes="96x96" />
+
+  <link rel="stylesheet" href="style.css" type="text/css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" crossorigin="anonymous"
+    referrerpolicy="no-referrer" defer></script>
+</head>
+
+<body>
+
+  <!-- ============ PREMIUM LOADER ============ -->
+  <div class="brand-loader" id="loader" role="status" aria-live="polite" aria-label="Loading SIPR">
+    <div class="brand-loader__glow" id="brandGlow"></div>
+    <div class="brand-loader__dust" id="brandDust"></div>
+    <div class="brand-loader__steam-wrap" id="loaderSteam">
+      <span class="smoke-particle"></span>
+      <span class="smoke-particle"></span>
+      <span class="smoke-particle"></span>
+      <span class="smoke-particle"></span>
+    </div>
+    <div class="brand-loader__logo-wrap" id="brandLogoGroup">
+      <div class="brand-loader__letters">
+        <img class="brand-letter letter-s" src="s.png" alt="S" />
+        <img class="brand-letter letter-cup" src="glass.svg" alt="I" />
+        <div class="brand-p-container">
+          <img class="brand-letter letter-p" src="p.png" alt="P" />
+          <img class="brand-logo__drop letter-drop" src="drop.png" alt="Coffee Splash Drop" />
+        </div>
+        <img class="brand-letter letter-r" src="r.png" alt="R" />
+      </div>
+      <div class="brand-loader__tagline">
+        <img src="tagline.png" alt="SIP DEEP . DISCOVER SILENCE" />
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- ============ CURSOR GLOW ============ -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- ============ PAGE ============ -->
+  <div class="page" id="page">
+
+    <!-- VISUAL PANEL — single cinematic hero image -->
+    <section class="visual" aria-hidden="true">
+      <img class="visual__img" id="visualImg" src="bg-main-img.jpg" alt="Steaming coffee cup with latte art"
+        loading="lazy" decoding="async" />
+      <div class="visual__overlay"></div>
+      <div class="visual__sheen" aria-hidden="true"></div>
+      <div class="visual__vignette"></div>
+      <div class="beans-container" id="beansContainer"></div>
+      <div class="visual__steam"><span></span><span></span><span></span></div>
+    </section>
+
+    <!-- CONTENT PANEL -->
+    <main class="content">
+      <div class="dust" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="content__inner">
+
+        <div class="pure-text-clock" id="countdownBlock" aria-label="Countdown to launch">
+          <div class="flip-unit" id="unit-months" data-val="00">
+            <div class="flip-text-wrap">
+              <div class="val-top"><span>00</span></div>
+              <div class="val-bottom"><span>00</span></div>
+              <div class="flap-top"><span>00</span></div>
+              <div class="flap-bottom"><span>00</span></div>
+            </div>
+            <div class="flip-label">MONTHS</div>
+          </div>
+          <div class="flip-sep" aria-hidden="true"><span></span><span></span></div>
+          <div class="flip-unit" id="unit-days" data-val="00">
+            <div class="flip-text-wrap">
+              <div class="val-top"><span>00</span></div>
+              <div class="val-bottom"><span>00</span></div>
+              <div class="flap-top"><span>00</span></div>
+              <div class="flap-bottom"><span>00</span></div>
+            </div>
+            <div class="flip-label">DAYS</div>
+          </div>
+          <div class="flip-sep" aria-hidden="true"><span></span><span></span></div>
+          <div class="flip-unit" id="unit-hours" data-val="00">
+            <div class="flip-text-wrap">
+              <div class="val-top"><span>00</span></div>
+              <div class="val-bottom"><span>00</span></div>
+              <div class="flap-top"><span>00</span></div>
+              <div class="flap-bottom"><span>00</span></div>
+            </div>
+            <div class="flip-label">HOURS</div>
+          </div>
+          <div class="flip-sep" aria-hidden="true"><span></span><span></span></div>
+          <div class="flip-unit" id="unit-minutes" data-val="00">
+            <div class="flip-text-wrap">
+              <div class="val-top"><span>00</span></div>
+              <div class="val-bottom"><span>00</span></div>
+              <div class="flap-top"><span>00</span></div>
+              <div class="flap-bottom"><span>00</span></div>
+            </div>
+            <div class="flip-label">MIN</div>
+          </div>
+          <div class="flip-sep" aria-hidden="true"><span></span><span></span></div>
+          <div class="flip-unit" id="unit-seconds" data-val="00">
+            <div class="flip-text-wrap">
+              <div class="val-top"><span>00</span></div>
+              <div class="val-bottom"><span>00</span></div>
+              <div class="flap-top"><span>00</span></div>
+              <div class="flap-bottom"><span>00</span></div>
+            </div>
+            <div class="flip-label">SEC</div>
+          </div>
+        </div>
+
+        <p class="hero__eyebrow" data-animate>A Premium Coffee House</p>
+
+        <div class="hero__logo-wrap" id="mainLogo" data-animate>
+          <span class="hero__logo-glow" aria-hidden="true"></span>
+          <img class="hero__logo" src="logo-sipr.png" alt="SIPR — Sip Deep. Discover Silence.">
+        </div>
+
+        <h1 class="hero__title">
+          <span class="hero__title-line" data-animate>Sip Deep.</span>
+          <span class="hero__title-line hero__title-line--accent" data-animate>Discover Silence.</span>
+        </h1>
+
+        <p class="hero__desc" data-animate>
+          Every cup tells a story — exceptional taste, thoughtful design,
+          unforgettable moments.
+        </p>
+        <p class="hero__desc-launch" data-animate>Launching Soon in Kolkata.</p>
+
+
+
+        <div class="hero__actions">
+          <a href="https://whatsapp.com/channel/0029VbCbWGpHFxOzCnpVL02q" target="_blank" rel="noopener noreferrer"
+            class="btn btn--primary" id="notifyBtn" aria-label="Join SIPR WhatsApp Channel">
+            <span class="btn__shine" aria-hidden="true"></span>
+            <span class="btn__label">NOTIFY ME</span>
+          </a>
+
+          <a href="https://www.instagram.com/siprkolkata/" target="_blank" rel="noopener noreferrer" class="btn-ig"
+            aria-label="Follow SIPR on Instagram (opens in a new tab)">
+            <div class="btn-ig__icon-wrap">
+              <svg viewBox="0 0 24 24" class="btn-ig__icon" xmlns="http://www.w3.org/2000/svg">
+                <path fill="white"
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </div>
+            <div class="btn-ig__text-wrap">
+              <span class="btn-ig__text">FOLLOW US</span>
+            </div>
+          </a>
+        </div>
+
+        <!--   <p class="location" data-animate>
+          <span class="location__pin" aria-hidden="true">📍</span>
+          Kolkata, West Bengal
+        </p> -->
+      </div>
+
+      <footer class="site-footer" data-animate>
+        <p>&copy; <span id="year"></span> SIP'R Coffee. All Rights Reserved.</p>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- Notify toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" src="music.mp3" loop autoplay></audio>
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>
