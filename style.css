@@ -487,13 +487,13 @@ h1 {
 /* Red Splash drop positioned absolutely on top right loop of P letter */
 .brand-logo__drop {
   position: absolute;
-  top: -12%;
+  top: -30%;
   /* Overlaps loop of P */
-  right: -18%;
+  right: -24%;
   /* Positioned on top right edge of P loop */
   z-index: 3;
-  height: 60%;
-  /* Proportional size relative to P */
+  height: 85%;
+  /* Matches letter visual weight and logo-sipr.png proportions */
   width: auto;
   object-fit: contain;
   opacity: 0;
