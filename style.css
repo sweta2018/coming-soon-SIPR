@@ -406,7 +406,8 @@ h1 {
   position: relative;
   display: inline-flex;
   align-items: flex-end;
-  height: clamp(65px, 9.5vh, 84px);
+  height: clamp(68px, 11.8vh, 104px);
+  flex-shrink: 0;
   opacity: 0;
 }
 
@@ -1608,7 +1609,7 @@ h1 {
    ========================================================================== */
 @media (max-width: 900px) {
   .brand-loader__logo-wrap {
-    max-width: 260px;
+    max-width: min(92vw, 320px);
     gap: 0.4rem;
   }
 
@@ -1616,16 +1617,19 @@ h1 {
     gap: 0.2rem;
   }
 
-  .brand-p-container {
-    margin-right: 0.45rem;
-  }
-
   .brand-letter,
-  .letter-cup,
-  .brand-cup-container,
   .brand-r-container,
   .brand-p-container {
     height: clamp(42px, 6vh, 60px) !important;
+  }
+
+  .brand-cup-container {
+    height: clamp(54px, 7.6vh, 76px) !important;
+  }
+
+  .brand-cup-container .letter-cup {
+    height: 100% !important;
+    width: auto;
   }
 
   .brand-p-container {
@@ -1802,16 +1806,23 @@ h1 {
 
 @media (max-width: 560px) {
   .brand-loader__logo-wrap {
-    max-width: 220px;
+    max-width: min(92vw, 280px);
     gap: 0.3rem;
   }
 
   .brand-letter,
-  .letter-cup,
-  .brand-cup-container,
   .brand-r-container,
   .brand-p-container {
-    height: clamp(32px, 5vh, 45px) !important;
+    height: clamp(34px, 5.2vh, 46px) !important;
+  }
+
+  .brand-cup-container {
+    height: clamp(44px, 6.6vh, 58px) !important;
+  }
+
+  .brand-cup-container .letter-cup {
+    height: 100% !important;
+    width: auto;
   }
 
   .brand-p-container {
