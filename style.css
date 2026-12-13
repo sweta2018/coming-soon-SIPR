@@ -516,7 +516,7 @@ h1 {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: clamp(0.18rem, 0.6vw, 0.35rem);
+  gap: clamp(0.15rem, 0.45vw, 0.28rem);
   width: 100%;
 }
 
@@ -563,29 +563,45 @@ h1 {
   height: clamp(44px, 7.8vh, 68px);
   width: auto;
   object-fit: contain;
-  margin-left: clamp(-10px, -1vw, -5px);
-  margin-right: clamp(2px, 0.5vw, 0);
+  margin-left: clamp(-18px, -1.7vw, -10px);
+  margin-right: clamp(-10px, -0.9vw, -4px);
   flex-shrink: 0;
   opacity: 0;
 }
 
-/* Tagline Container */
-.brand-loader__tagline {
+/* R container holds R letter and aligns the tagline to start at R */
+.brand-r-container {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  height: clamp(54px, 9.5vh, 84px);
   opacity: 0;
-  width: 80%;
-  max-width: 280px;
+}
+
+.brand-r-container .letter-r {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  opacity: 1;
+}
+
+/* Tagline Container — starts from the left edge of letter R */
+.brand-loader__tagline {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  opacity: 0;
+  width: 155%;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
+  pointer-events: none;
 }
 
 .brand-loader__tagline img {
-  width: 54%;
+  width: 100%;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
-  margin-left: auto;
-  margin-right: 26px;
-  margin-top: -9px;
 }
 
 /* Loop Animation Classes via CSS variables */
@@ -1607,6 +1623,7 @@ h1 {
   .brand-letter,
   .letter-cup,
   .brand-cup-container,
+  .brand-r-container,
   .brand-p-container {
     height: clamp(42px, 6vh, 60px) !important;
   }
@@ -1618,14 +1635,13 @@ h1 {
   .brand-logo__drop {
     height: clamp(34px, 5vw, 48px) !important;
     top: -16px;
-    margin-left: -6px;
-    margin-right: 4px;
+    margin-left: -10px;
+    margin-right: -6px;
   }
 
-  .brand-loader__tagline img {
-    width: 65%;
-    margin-right: 12px;
-    margin-top: -5px;
+  .brand-loader__tagline {
+    top: calc(100% + 4px);
+    width: 145%;
   }
 
   .page {
@@ -1792,6 +1808,7 @@ h1 {
   .brand-letter,
   .letter-cup,
   .brand-cup-container,
+  .brand-r-container,
   .brand-p-container {
     height: clamp(32px, 5vh, 45px) !important;
   }
@@ -1803,13 +1820,13 @@ h1 {
   .brand-logo__drop {
     height: clamp(26px, 4.2vh, 36px) !important;
     top: -12px;
-    margin-left: -4px;
-    margin-right: 2px;
+    margin-left: -8px;
+    margin-right: -4px;
   }
 
-  .brand-loader__tagline img {
-    margin-right: 8px;
-    margin-top: -3px;
+  .brand-loader__tagline {
+    top: calc(100% + 4px);
+    width: 140%;
   }
 
   .visual {
