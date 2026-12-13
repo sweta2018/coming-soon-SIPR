@@ -87,7 +87,7 @@
     // Select letters individually
     var sLetter = document.querySelector('.letter-s');
     var cupTarget = document.querySelector('.brand-cup-container') || document.querySelector('.letter-cup');
-    var pContainer = document.querySelector('.brand-p-container');
+    var pContainer = document.querySelector('.brand-p-container') || document.querySelector('.letter-p');
     var rLetter = document.querySelector('.letter-r');
     var dropSplash = document.querySelector('.brand-logo__drop');
     var taglineBlock = document.querySelector('.brand-loader__tagline');

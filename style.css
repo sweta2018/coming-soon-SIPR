@@ -442,14 +442,61 @@ h1 {
   pointer-events: none;
 }
 
-.bubble-particle:nth-child(1) { left: 93%; top: 5%; width: 5px; height: 5px; }
-.bubble-particle:nth-child(2) { left: 95%; top: 3%; width: 7px; height: 7px; }
-.bubble-particle:nth-child(3) { left: 97%; top: 6%; width: 4px; height: 4px; }
-.bubble-particle:nth-child(4) { left: 92%; top: 7%; width: 6px; height: 6px; }
-.bubble-particle:nth-child(5) { left: 96%; top: 4%; width: 5px; height: 5px; }
-.bubble-particle:nth-child(6) { left: 94%; top: 8%; width: 7px; height: 7px; }
-.bubble-particle:nth-child(7) { left: 98%; top: 5%; width: 4px; height: 4px; }
-.bubble-particle:nth-child(8) { left: 95%; top: 6%; width: 6px; height: 6px; }
+.bubble-particle:nth-child(1) {
+  left: 93%;
+  top: 5%;
+  width: 5px;
+  height: 5px;
+}
+
+.bubble-particle:nth-child(2) {
+  left: 95%;
+  top: 3%;
+  width: 7px;
+  height: 7px;
+}
+
+.bubble-particle:nth-child(3) {
+  left: 97%;
+  top: 6%;
+  width: 4px;
+  height: 4px;
+}
+
+.bubble-particle:nth-child(4) {
+  left: 92%;
+  top: 7%;
+  width: 6px;
+  height: 6px;
+}
+
+.bubble-particle:nth-child(5) {
+  left: 96%;
+  top: 4%;
+  width: 5px;
+  height: 5px;
+}
+
+.bubble-particle:nth-child(6) {
+  left: 94%;
+  top: 8%;
+  width: 7px;
+  height: 7px;
+}
+
+.bubble-particle:nth-child(7) {
+  left: 98%;
+  top: 5%;
+  width: 4px;
+  height: 4px;
+}
+
+.bubble-particle:nth-child(8) {
+  left: 95%;
+  top: 6%;
+  width: 6px;
+  height: 6px;
+}
 
 /* Center Logo Layout Container */
 .brand-loader__logo-wrap {
@@ -507,18 +554,18 @@ h1 {
   /* Inherits opacity from brand-p-container during GSAP stagger reveal */
 }
 
-/* Red Splash drop positioned absolutely on top right loop of P letter */
+/* Red Splash drop placed cleanly between P and R letters */
 .brand-logo__drop {
-  position: absolute;
-  top: -40%;
-  /* Sits cleanly above loop of P without overlapping R */
-  right: -20%;
-  /* Positioned on top right edge of P loop */
+  position: relative;
+  top: clamp(-24px, -2.8vh, -14px);
+  align-self: flex-start;
   z-index: 3;
-  height: 82%;
-  /* Matches letter visual weight and logo-sipr.png proportions */
+  height: clamp(44px, 7.8vh, 68px);
   width: auto;
   object-fit: contain;
+  margin-left: clamp(-10px, -1vw, -5px);
+  margin-right: clamp(2px, 0.5vw, 6px);
+  flex-shrink: 0;
   opacity: 0;
 }
 
@@ -1568,6 +1615,13 @@ h1 {
     width: clamp(42px, 6vh, 60px) !important;
   }
 
+  .brand-logo__drop {
+    height: clamp(34px, 5vw, 48px) !important;
+    top: -16px;
+    margin-left: -6px;
+    margin-right: 4px;
+  }
+
   .brand-loader__tagline img {
     width: 65%;
     margin-right: 12px;
@@ -1744,6 +1798,13 @@ h1 {
 
   .brand-p-container {
     width: clamp(32px, 5vh, 45px) !important;
+  }
+
+  .brand-logo__drop {
+    height: clamp(26px, 4.2vh, 36px) !important;
+    top: -12px;
+    margin-left: -4px;
+    margin-right: 2px;
   }
 
   .brand-loader__tagline img {
