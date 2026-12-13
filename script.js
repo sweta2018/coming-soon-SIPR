@@ -10,8 +10,8 @@
   /* ------------------------------------------------------------------
      CONFIG
   ------------------------------------------------------------------ */
-  // Launch date — adjust as needed.
-  var LAUNCH_DATE = new Date('2026-09-15T09:00:00+05:30').getTime();
+  // Launch date — 1st February 2027 opening date (IST).
+  var LAUNCH_DATE = new Date('2027-02-01T00:00:00+05:30').getTime();
   var LOADER_MIN_DURATION = 2500; // ms
 
   /* ------------------------------------------------------------------
@@ -316,21 +316,34 @@
     flapTopSpan.textContent = currentVal;
     flapBottomSpan.textContent = nextValue;
 
-    if (typeof gsap === 'undefined') {
+    if (typeof gsap === 'undefined' || prefersReducedMotion) {
+      valTop.textContent = nextValue;
       valBottom.textContent = nextValue;
+      flapTopSpan.textContent = nextValue;
+      flapBottomSpan.textContent = nextValue;
       return;
     }
 
+    if (unit._flipTl) {
+      unit._flipTl.kill();
+    }
     gsap.killTweensOf([flapTop, flapBottom]);
     gsap.set(flapTop, { rotationX: 0 });
     gsap.set(flapBottom, { rotationX: 90 });
 
-    var tl = gsap.timeline();
-    tl.to(flapTop, { rotationX: -90, duration: 0.35, ease: 'power1.in' })
-      .to(flapBottom, { rotationX: 0, duration: 0.35, ease: 'power1.out' })
-      .call(function() {
+    var tl = gsap.timeline({
+      onComplete: function () {
+        valTop.textContent = nextValue;
         valBottom.textContent = nextValue;
-      });
+        flapTopSpan.textContent = nextValue;
+        flapBottomSpan.textContent = nextValue;
+        gsap.set(flapTop, { rotationX: 0 });
+        gsap.set(flapBottom, { rotationX: 0 });
+      }
+    });
+    unit._flipTl = tl;
+    tl.to(flapTop, { rotationX: -90, duration: 0.35, ease: 'power1.in' })
+      .to(flapBottom, { rotationX: 0, duration: 0.35, ease: 'power1.out' });
   }
 
   function updateCountdown() {

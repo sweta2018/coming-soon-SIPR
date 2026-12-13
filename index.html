@@ -19,7 +19,7 @@
   <!-- Favicons -->
   <link rel="icon" type="image/png" href="favicon.ico" sizes="96x96" />
 
-  <link rel="stylesheet" href="style.css" type="text/css" />
+  <link rel="stylesheet" href="style.css?v=4" type="text/css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" crossorigin="anonymous"
     referrerpolicy="no-referrer" defer></script>
 </head>
@@ -152,11 +152,7 @@
 
 
         <div class="hero__actions">
-          <a href="https://whatsapp.com/channel/0029VbCbWGpHFxOzCnpVL02q" target="_blank" rel="noopener noreferrer"
-            class="btn btn--primary" id="notifyBtn" aria-label="Join SIPR WhatsApp Channel">
-            <span class="btn__shine" aria-hidden="true"></span>
-            <span class="btn__label">NOTIFY ME</span>
-          </a>
+
 
           <a href="https://www.instagram.com/siprkolkata/" target="_blank" rel="noopener noreferrer" class="btn-ig"
             aria-label="Follow SIPR on Instagram (opens in a new tab)">
@@ -172,14 +168,21 @@
           </a>
         </div>
 
-        <!--   <p class="location" data-animate>
-          <span class="location__pin" aria-hidden="true">📍</span>
-          Kolkata, West Bengal
-        </p> -->
+        <div class="contact-info" data-animate>
+          <p class="contact-info__address">
+            <span class="location__pin" aria-hidden="true">📍</span>
+            <span>DA 4, Block DA Street No-247, Action Area &ndash; I, New Town, Kolkata - 700156</span>
+          </p>
+          <p class="contact-info__links">
+            <a href="tel:+918100606004" class="contact-info__link">+91 8100606004</a>
+            <span class="contact-info__sep" aria-hidden="true">&bull;</span>
+            <a href="mailto:siprkolkata@gmail.com" class="contact-info__link">siprkolkata@gmail.com</a>
+          </p>
+        </div>
       </div>
 
       <footer class="site-footer" data-animate>
-        <p>&copy; <span id="year"></span> SIP'R Coffee. All Rights Reserved.</p>
+        <p>Copyright &copy; <span id="year">2026</span> SIP'R. All rights reserved.</p>
       </footer>
 
     </main>
@@ -192,7 +195,7 @@
   <!-- Background Music -->
   <audio id="bgMusic" src="music.mp3" loop autoplay></audio>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 
 </html>
