@@ -589,9 +589,9 @@ h1 {
 .brand-loader__tagline {
   position: absolute;
   top: calc(100% + 1px);
-  left: -5px;
+  left: -93px;
   opacity: 0;
-  width: 220%;
+  width: 263%;
   display: flex;
   justify-content: flex-start;
   pointer-events: none;
