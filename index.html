@@ -19,7 +19,7 @@
   <!-- Favicons -->
   <link rel="icon" type="image/png" href="favicon.ico" sizes="96x96" />
 
-  <link rel="stylesheet" href="style.css?v=5" type="text/css" />
+  <link rel="stylesheet" href="style.css?v=6" type="text/css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" crossorigin="anonymous"
     referrerpolicy="no-referrer" defer></script>
 </head>
@@ -30,16 +30,22 @@
   <div class="brand-loader" id="loader" role="status" aria-live="polite" aria-label="Loading SIPR">
     <div class="brand-loader__glow" id="brandGlow"></div>
     <div class="brand-loader__dust" id="brandDust"></div>
-    <div class="brand-loader__steam-wrap" id="loaderSteam">
-      <span class="smoke-particle"></span>
-      <span class="smoke-particle"></span>
-      <span class="smoke-particle"></span>
-      <span class="smoke-particle"></span>
-    </div>
     <div class="brand-loader__logo-wrap" id="brandLogoGroup">
       <div class="brand-loader__letters">
         <img class="brand-letter letter-s" src="s.png" alt="S" />
-        <img class="brand-letter letter-cup" src="glass.svg" alt="I" />
+        <div class="brand-cup-container">
+          <img class="brand-letter letter-cup" src="glass.svg" alt="I" />
+          <div class="brand-loader__bubbles" id="loaderBubbles" aria-hidden="true">
+            <span class="bubble-particle"></span>
+            <span class="bubble-particle"></span>
+            <span class="bubble-particle"></span>
+            <span class="bubble-particle"></span>
+            <span class="bubble-particle"></span>
+            <span class="bubble-particle"></span>
+            <span class="bubble-particle"></span>
+            <span class="bubble-particle"></span>
+          </div>
+        </div>
         <div class="brand-p-container">
           <img class="brand-letter letter-p" src="p.png" alt="P" />
           <img class="brand-logo__drop letter-drop" src="drop.png" alt="Coffee Splash Drop" />
@@ -195,7 +201,7 @@
   <!-- Background Music -->
   <audio id="bgMusic" src="music.mp3" loop autoplay></audio>
 
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=4" defer></script>
 </body>
 
 </html>

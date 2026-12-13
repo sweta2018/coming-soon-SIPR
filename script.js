@@ -86,24 +86,24 @@
 
     // Select letters individually
     var sLetter = document.querySelector('.letter-s');
-    var cupLetter = document.querySelector('.letter-cup');
+    var cupTarget = document.querySelector('.brand-cup-container') || document.querySelector('.letter-cup');
     var pContainer = document.querySelector('.brand-p-container');
     var rLetter = document.querySelector('.letter-r');
     var dropSplash = document.querySelector('.brand-logo__drop');
     var taglineBlock = document.querySelector('.brand-loader__tagline');
     var logoGroup = document.getElementById('brandLogoGroup');
     var brandGlow = document.getElementById('brandGlow');
-    var brandSteam = document.getElementById('loaderSteam');
+    var brandBubbles = document.getElementById('loaderBubbles');
 
     // Make sure elements exist before target animating
-    if (!sLetter || !cupLetter || !pContainer || !rLetter || !dropSplash || !taglineBlock) {
+    if (!sLetter || !cupTarget || !pContainer || !rLetter || !dropSplash || !taglineBlock) {
       revealPage();
       return;
     }
 
     // Set initial states for elements
     gsap.set(brandGlow, { opacity: 0, scale: 0.85 });
-    gsap.set([sLetter, cupLetter, pContainer, rLetter], {
+    gsap.set([sLetter, cupTarget, pContainer, rLetter], {
       opacity: 0,
       y: 30,
       scale: 0.96,
@@ -129,7 +129,7 @@
     });
 
     // Step 2: Reveal letters sequentially (S -> I/Cup -> P -> R)
-    tl.to([sLetter, cupLetter, pContainer, rLetter], {
+    tl.to([sLetter, cupTarget, pContainer, rLetter], {
       opacity: 1,
       y: 0,
       scale: 1,
@@ -139,32 +139,35 @@
       ease: 'power3.out'
     }, '-=0.25');
 
-    // Step 3: GSAP Realistic Steam Animation
-    tl.call(function() {
-      var particles = document.querySelectorAll('.smoke-particle');
-      if (!particles.length) return;
-      
-      particles.forEach(function(particle, i) {
-        var duration = 4 + Math.random() * 2;
-        var particleTl = gsap.timeline({ repeat: -1, delay: i * 1.5 });
-        
-        // Continuous rise and drift
-        particleTl.fromTo(particle, 
-          { y: 0, x: -5 + Math.random() * 10, scale: 0.8, opacity: 0, filter: "blur(1px)" },
-          { y: -100 - Math.random() * 30, x: -20 + Math.random() * 40, scale: 2.5 + Math.random(), filter: "blur(6px)", duration: duration, ease: "power1.out" }
-        , 0);
-        
-        // Delicate opacity envelope
-        particleTl.to(particle, { opacity: 0.5, duration: duration * 0.3, ease: "power1.inOut" }, 0);
-        particleTl.to(particle, { opacity: 0, duration: duration * 0.5, ease: "power1.inOut" }, duration * 0.5);
+    // Step 3: Rising Effervescent Bubble Animation inside/above the iced glass
+    tl.call(function () {
+      var bubbles = document.querySelectorAll('.bubble-particle');
+      if (!bubbles.length) return;
+
+      bubbles.forEach(function (bubble, i) {
+        var duration = 1.4 + (i % 4) * 0.35;
+        var drift = (i % 2 === 0 ? 1 : -1) * (4 + (i % 3) * 3);
+        var rise = -(34 + (i % 4) * 12);
+        var bubbleTl = gsap.timeline({ repeat: -1, delay: i * 0.22 });
+
+        bubbleTl.fromTo(
+          bubble,
+          { y: 0, x: 0, scale: 0.45, opacity: 0 },
+          { y: rise, x: drift, scale: 1.15, duration: duration, ease: 'power1.out' },
+          0
+        );
+        bubbleTl.to(bubble, { opacity: 0.85, duration: duration * 0.28, ease: 'power1.inOut' }, 0);
+        bubbleTl.to(bubble, { opacity: 0, duration: duration * 0.35, ease: 'power1.in' }, duration * 0.65);
       });
-    }, null, '-=0.4');
-    
-    tl.to(brandSteam, {
-      opacity: 1,
-      duration: 0.7,
-      ease: 'power2.inOut'
-    }, '-=0.4');
+    }, null, '-=0.55');
+
+    if (brandBubbles) {
+      tl.to(brandBubbles, {
+        opacity: 1,
+        duration: 0.4,
+        ease: 'power2.out'
+      }, '-=0.5');
+    }
 
     // Step 4: Red splash drop drop animation
     tl.to(dropSplash, {
@@ -243,6 +246,7 @@
 
     var timelineClose = gsap.timeline({
       onComplete: function() {
+        gsap.killTweensOf('.bubble-particle');
         if (loader) {
           loader.style.display = 'none';
           loader.classList.add('is-hidden');
