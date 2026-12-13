@@ -430,70 +430,70 @@ h1 {
 
 .bubble-particle {
   position: absolute;
-  top: 5%;
-  left: 94%;
+  top: 48%;
+  left: 42%;
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  border: 1px solid rgba(247, 242, 235, 0.8);
-  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9) 0%, rgba(201, 160, 99, 0.35) 55%, rgba(247, 242, 235, 0.08) 100%);
+  border: 1px solid rgba(247, 242, 235, 0.85);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.92) 0%, rgba(201, 160, 99, 0.38) 55%, rgba(247, 242, 235, 0.08) 100%);
   box-shadow: 0 0 6px rgba(201, 160, 99, 0.45);
   opacity: 0;
   pointer-events: none;
 }
 
 .bubble-particle:nth-child(1) {
-  left: 93%;
-  top: 5%;
+  left: 20%;
+  top: 50%;
   width: 5px;
   height: 5px;
 }
 
 .bubble-particle:nth-child(2) {
-  left: 95%;
-  top: 3%;
+  left: 34%;
+  top: 46%;
   width: 7px;
   height: 7px;
 }
 
 .bubble-particle:nth-child(3) {
-  left: 97%;
-  top: 6%;
+  left: 48%;
+  top: 49%;
   width: 4px;
   height: 4px;
 }
 
 .bubble-particle:nth-child(4) {
-  left: 92%;
-  top: 7%;
+  left: 60%;
+  top: 52%;
   width: 6px;
   height: 6px;
 }
 
 .bubble-particle:nth-child(5) {
-  left: 96%;
-  top: 4%;
+  left: 26%;
+  top: 44%;
   width: 5px;
   height: 5px;
 }
 
 .bubble-particle:nth-child(6) {
-  left: 94%;
-  top: 8%;
+  left: 41%;
+  top: 53%;
   width: 7px;
   height: 7px;
 }
 
 .bubble-particle:nth-child(7) {
-  left: 98%;
-  top: 5%;
+  left: 55%;
+  top: 45%;
   width: 4px;
   height: 4px;
 }
 
 .bubble-particle:nth-child(8) {
-  left: 95%;
-  top: 6%;
+  left: 66%;
+  top: 48%;
   width: 6px;
   height: 6px;
 }
@@ -564,7 +564,7 @@ h1 {
   width: auto;
   object-fit: contain;
   margin-left: clamp(-10px, -1vw, -5px);
-  margin-right: clamp(2px, 0.5vw, 6px);
+  margin-right: clamp(2px, 0.5vw, 0);
   flex-shrink: 0;
   opacity: 0;
 }

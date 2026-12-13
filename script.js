@@ -139,24 +139,24 @@
       ease: 'power3.out'
     }, '-=0.25');
 
-    // Step 3: Rising Bubble Animation from the edge/tip of the straw
+    // Step 3: Rising Bubble Animation from the top rim of the glass (in front of cup)
     tl.call(function () {
       var bubbles = document.querySelectorAll('.bubble-particle');
       if (!bubbles.length) return;
 
       bubbles.forEach(function (bubble, i) {
-        var duration = 1.15 + (i % 4) * 0.25;
-        var driftX = 5 + (i % 4) * 4 + (i % 2 === 0 ? 2 : -2);
-        var riseY = -(14 + (i % 4) * 7);
+        var duration = 1.25 + (i % 4) * 0.28;
+        var driftX = (i % 2 === 0 ? 1 : -1) * (3 + (i % 3) * 3);
+        var riseY = -(18 + (i % 4) * 6);
         var bubbleTl = gsap.timeline({ repeat: -1, delay: i * 0.18 });
 
         bubbleTl.fromTo(
           bubble,
-          { y: 0, x: 0, scale: 0.35, opacity: 0 },
-          { y: riseY, x: driftX, scale: 1.1, duration: duration, ease: 'power1.out' },
+          { y: 0, x: 0, scale: 0.4, opacity: 0 },
+          { y: riseY, x: driftX, scale: 1.15, duration: duration, ease: 'power1.out' },
           0
         );
-        bubbleTl.to(bubble, { opacity: 0.9, duration: duration * 0.22, ease: 'power1.inOut' }, 0);
+        bubbleTl.to(bubble, { opacity: 0.9, duration: duration * 0.25, ease: 'power1.inOut' }, 0);
         bubbleTl.to(bubble, { opacity: 0, duration: duration * 0.35, ease: 'power1.in' }, duration * 0.65);
       });
     }, null, '-=0.55');
