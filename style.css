@@ -430,8 +430,8 @@ h1 {
 
 .bubble-particle {
   position: absolute;
-  top: 48%;
-  left: 42%;
+  top: 10%;
+  left: 38%;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -443,57 +443,57 @@ h1 {
 }
 
 .bubble-particle:nth-child(1) {
-  left: 20%;
-  top: 50%;
+  left: 16%;
+  top: 11%;
   width: 5px;
   height: 5px;
 }
 
 .bubble-particle:nth-child(2) {
-  left: 34%;
-  top: 46%;
+  left: 28%;
+  top: 7%;
   width: 7px;
   height: 7px;
 }
 
 .bubble-particle:nth-child(3) {
-  left: 48%;
-  top: 49%;
+  left: 42%;
+  top: 9%;
   width: 4px;
   height: 4px;
 }
 
 .bubble-particle:nth-child(4) {
-  left: 60%;
-  top: 52%;
+  left: 54%;
+  top: 12%;
   width: 6px;
   height: 6px;
 }
 
 .bubble-particle:nth-child(5) {
-  left: 26%;
-  top: 44%;
+  left: 22%;
+  top: 6%;
   width: 5px;
   height: 5px;
 }
 
 .bubble-particle:nth-child(6) {
-  left: 41%;
-  top: 53%;
+  left: 36%;
+  top: 12%;
   width: 7px;
   height: 7px;
 }
 
 .bubble-particle:nth-child(7) {
-  left: 55%;
-  top: 45%;
+  left: 48%;
+  top: 6%;
   width: 4px;
   height: 4px;
 }
 
 .bubble-particle:nth-child(8) {
-  left: 66%;
-  top: 48%;
+  left: 60%;
+  top: 10%;
   width: 6px;
   height: 6px;
 }
@@ -585,13 +585,13 @@ h1 {
   opacity: 1;
 }
 
-/* Tagline Container — starts from the left edge of letter R */
+/* Tagline Container — starts flush with the left edge of letter R */
 .brand-loader__tagline {
   position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
+  top: calc(100% + 1px);
+  left: -5px;
   opacity: 0;
-  width: 155%;
+  width: 220%;
   display: flex;
   justify-content: flex-start;
   pointer-events: none;
@@ -1640,8 +1640,9 @@ h1 {
   }
 
   .brand-loader__tagline {
-    top: calc(100% + 4px);
-    width: 145%;
+    top: calc(100% + 1px);
+    left: -4px;
+    width: 200%;
   }
 
   .page {
@@ -1825,8 +1826,9 @@ h1 {
   }
 
   .brand-loader__tagline {
-    top: calc(100% + 4px);
-    width: 140%;
+    top: calc(100% + 1px);
+    left: -3px;
+    width: 185%;
   }
 
   .visual {
