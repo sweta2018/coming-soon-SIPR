@@ -1831,7 +1831,7 @@ h1 {
 
   .brand-logo__drop {
     height: clamp(26px, 4.2vh, 36px) !important;
-    top: -12px;
+    top: 0;
     margin-left: -8px;
     margin-right: -4px;
   }
